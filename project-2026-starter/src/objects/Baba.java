@@ -16,6 +16,7 @@ public class Baba extends Actor {
     public String getName() {
         return "baba-" + letterFor(getFacing());
     }
+
     //Uso de IA claude  oppus5.5 para fazer o metodo letterFor
     private char letterFor(Direction d){
         switch (d) {
@@ -24,5 +25,9 @@ public class Baba extends Actor {
             case LEFT:  return 'l';
             default:    return 'r';
         }
+    }
+
+    public boolean isOnGoal() {
+        return getRoom().hasGoalAt(getPosition());
     }
 }

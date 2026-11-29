@@ -1,19 +1,39 @@
 package objects;
 
+import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
-public class Box extends MovableObject{
+public class Box extends GameObject implements Pushable {
     public Box(Point2D position){
         super(position);
     }
+
     @Override
     public String getName(){
         return "box";
     }
+
+    @Override
+    public int getLayer() {
+        return 2;
+    }
+
     @Override
     public boolean isPushable(){
         return getRoom().hasRule("MOVE");
     }
+
+    @Override
+    public boolean canMove(Direction d) {
+        Point2D next = getPosition().plus(d.asVector());
+        return canEnter(next, d);
+    }
+
+    @Override
+    public void push(Direction d) {
+        moveAndPush(d);
+    }
+
     @Override
     public boolean isSolid(){
         return getRoom().hasRule("STOP");

@@ -155,32 +155,6 @@ public class Room {
         return player;
     }
 
-    public boolean canEnter(Point2D p, Direction d) {
-        if (!isInside(p))
-            return false;
-        for (GameObject o : getObjectsAt(p)) {
-            if (isPushable(o)) {
-                if (!((Pushable) o).canMove(d))
-                    return false;
-            } else if (o.isSolid()) {
-                return false;
-            }
-        }
-        return true;
-    }
-    private boolean isPushable(GameObject o) {
-        return o instanceof Pushable && ((Pushable) o).isPushable();
-    }
-
-    public void moveObject(GameObject obj, Direction d){
-        Point2D next= obj.getPosition().plus(d.asVector());
-        for(GameObject o: getObjectsAt(next) ){
-            if(isPushable(o)){
-                ((Pushable)o).push(d);
-            }
-        }
-        obj.setPosition(next);
-    }
     public boolean hasGoalAt(Point2D p){
         for(GameObject o: getObjectsAt(p)){
             if(o.isGoal()){
@@ -197,29 +171,21 @@ public class Room {
         }
         return null;
     }
-    public boolean isGoalReached(){
-        return hasGoalAt(player.getPosition());
-    }
 
     public void updateRules(){
         rules.clear();
-        for(GameObject o: objects){
-            if(o instanceof WordBox){
-                checkRule(o.getPosition(),Direction.RIGHT.asVector());
-                checkRule(o.getPosition(), Direction.DOWN.asVector());
+        for (GameObject o : objects) {
+            if (o instanceof WordBox) {
+                WordBox wordBox = (WordBox) o;
+                addRule(wordBox.getRule(Direction.RIGHT));
+                addRule(wordBox.getRule(Direction.DOWN));
             }
-
         }
     }
 
-    private void checkRule(Point2D boxPosition,  Vector2D d){
-        Point2D isPosition = boxPosition.plus(d);
-        Point2D propertyPosition=isPosition.plus(d);
-        Word is= getWordAt(isPosition);
-        Word property = getWordAt(propertyPosition);
-        if(is instanceof WordIs && property instanceof PropertyWord){
-            rules.add(((PropertyWord) property).getProperty());
-        }
+    private void addRule(String property) {
+        if (property != null)
+            rules.add(property);
     }
 
     public boolean hasRule(String property){

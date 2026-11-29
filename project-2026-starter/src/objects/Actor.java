@@ -5,7 +5,9 @@ import pt.iscte.poo.game.Room;
 
 
 public abstract class Actor extends GameObject {
+
     private Direction facing;
+
     public Actor(Point2D position,Direction facing) {
         super(position);
         this.facing = facing;
@@ -18,6 +20,7 @@ public abstract class Actor extends GameObject {
     public void setFacing(Direction facing) {
         this.facing = facing;
     }
+
     public boolean move(Direction d){
         Room room= getRoom();
         setFacing(d);
@@ -26,10 +29,10 @@ public abstract class Actor extends GameObject {
             setPosition(next);
             return true;
         }
-        if(!room.canEnter(next, d)){
+        if (!canEnter(next, d)) {
             return false;
         }
-        room.moveObject(this, d);
+        moveAndPush(d);
         return true;
     }
 

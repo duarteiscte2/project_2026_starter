@@ -9,6 +9,7 @@ import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.observer.Observed;
 import pt.iscte.poo.observer.Observer;
 import pt.iscte.poo.utils.Direction;
+import objects.GameObject;
 
 public class GameEngine implements Observer {
 
@@ -87,7 +88,7 @@ public class GameEngine implements Observer {
     }
 
     private void checkGoal(){
-        if(currentRoom.isGoalReached()){
+        if(getPlayer().isOnGoal()){
             levelCompleted=true;
             ImageGUI.getInstance().setStatusMessage("NIVEL " +currentLevel+ " concluido em " + moves +" movimentos!");
             ImageGUI.getInstance().showMessage("Parabens ","NIVEL "+ currentLevel+ " concluido em " + moves +" movimentos!");
