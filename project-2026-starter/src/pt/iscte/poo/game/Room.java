@@ -2,17 +2,16 @@ package pt.iscte.poo.game;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
-import objects.Baba;
-import objects.Dirt;
-import objects.GameObject;
+import objects.*;
 import pt.iscte.poo.gui.ImageTile;
+import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
 import pt.iscte.poo.game.ObjectFactory;
+import pt.iscte.poo.utils.Vector2D;
+
 
 public class Room {
 
@@ -21,6 +20,7 @@ public class Room {
     private Baba player;
     private int width;
     private int height;
+    private Set<String> rules= new HashSet<>();
 
     public Room(String roomName, int width, int height) {
         this.roomName = roomName;
@@ -34,6 +34,7 @@ public class Room {
     public String getName() {
         return roomName;
     }
+
     public List<GameObject> getObjectsAt(Point2D p){
         List<GameObject> result= new ArrayList<>();
         for(GameObject o: objects){
@@ -152,5 +153,80 @@ public class Room {
 
     public Baba getPlayer() {
         return player;
+    }
+
+    public boolean canEnter(Point2D p, Direction d) {
+        if (!isInside(p))
+            return false;
+        for (GameObject o : getObjectsAt(p)) {
+            if (isPushable(o)) {
+                if (!((Pushable) o).canMove(d))
+                    return false;
+            } else if (o.isSolid()) {
+                return false;
+            }
+        }
+        return true;
+    }
+    private boolean isPushable(GameObject o) {
+        return o instanceof Pushable && ((Pushable) o).isPushable();
+    }
+
+    public void moveObject(GameObject obj, Direction d){
+        Point2D next= obj.getPosition().plus(d.asVector());
+        for(GameObject o: getObjectsAt(next) ){
+            if(isPushable(o)){
+                ((Pushable)o).push(d);
+            }
+        }
+        obj.setPosition(next);
+    }
+    public boolean hasGoalAt(Point2D p){
+        for(GameObject o: getObjectsAt(p)){
+            if(o.isGoal()){
+                return true;
+            }
+        }
+        return false;
+    }
+    public Word getWordAt(Point2D p){
+        for(GameObject o: getObjectsAt(p) ){
+            if(o instanceof Word){
+                return (Word) o;
+            }
+        }
+        return null;
+    }
+    public boolean isGoalReached(){
+        return hasGoalAt(player.getPosition());
+    }
+
+    public void updateRules(){
+        rules.clear();
+        for(GameObject o: objects){
+            if(o instanceof WordBox){
+                checkRule(o.getPosition(),Direction.RIGHT.asVector());
+                checkRule(o.getPosition(), Direction.DOWN.asVector());
+            }
+
+        }
+    }
+
+    private void checkRule(Point2D boxPosition,  Vector2D d){
+        Point2D isPosition = boxPosition.plus(d);
+        Point2D propertyPosition=isPosition.plus(d);
+        Word is= getWordAt(isPosition);
+        Word property = getWordAt(propertyPosition);
+        if(is instanceof WordIs && property instanceof PropertyWord){
+            rules.add(((PropertyWord) property).getProperty());
+        }
+    }
+
+    public boolean hasRule(String property){
+        return rules.contains(property);
+    }
+
+    public Set<String> getRules() {
+        return rules;
     }
 }
