@@ -22,6 +22,11 @@ public class ObjectFactory {
                 if (direction == null)
                     throw new IllegalArgumentException("Falta a direcao da Baba");
                 return new Baba(p, parseDirection(direction));
+            case "ghost":
+                if (direction == null)
+                    return new Ghost(p, Direction.DOWN);
+                return new Ghost(p, parseDirection(direction));
+            case "acid":     return new Acid(p);
             case "rock":     return new Rock(p);
             case "bomb":     return new Bomb(p);
             case "box":      return new Box(p);

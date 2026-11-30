@@ -6,6 +6,7 @@ public class WordIs extends Word {
     public WordIs(Point2D position){
         super(position);
     }
+
     @Override
     public String getName(){
         return "word-is";

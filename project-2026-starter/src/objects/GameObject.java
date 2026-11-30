@@ -40,6 +40,9 @@ public abstract class GameObject implements ImageTile {
             return false;
         }
         for(GameObject o : room.getObjectsAt(p)){
+            if(passesThrough(o)){
+                continue;
+            }
             if(isPushable(o)){
                 if(!((Pushable) o).canMove(d)){
                     return false;
@@ -55,8 +58,8 @@ public abstract class GameObject implements ImageTile {
     public void moveAndPush(Direction d){
         Point2D next = position.plus(d.asVector());
         for(GameObject o : room.getObjectsAt(next)){
-            if(isPushable(o)){
-                ((Pushable) o).push(d);
+            if(!passesThrough(o) && isPushable(o)){
+                o.pushedBy(this);
             }
         }
         position = next;
@@ -65,4 +68,22 @@ public abstract class GameObject implements ImageTile {
     public static boolean isPushable(GameObject o){
         return o instanceof Pushable && ((Pushable) o).isPushable();
     }
+
+    public boolean passesThrough(GameObject o) {
+        return false;
+    }
+
+    public void pushedBy(GameObject pusher) {}
+
+    public void destroy() {
+        room.removeObject(this);
+    }
+
+    public void interact() {}
+
+    public void tick() {}
+
+    public void playerMoved(Direction d) {}
+
+
 }

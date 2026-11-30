@@ -14,17 +14,17 @@ public class Baba extends Actor {
 
     @Override
     public String getName() {
-        return "baba-" + letterFor(getFacing());
+        return imageName("baba");
     }
 
-    //Uso de IA claude  oppus5.5 para fazer o metodo letterFor
-    private char letterFor(Direction d){
-        switch (d) {
-            case UP:    return 'u';
-            case DOWN:  return 'd';
-            case LEFT:  return 'l';
-            default:    return 'r';
-        }
+    @Override
+    public boolean passesThrough (GameObject o) {
+        return o.isGoal();
+    }
+
+    @Override
+    public void destroy() {
+        getRoom().killPlayer();
     }
 
     public boolean isOnGoal() {

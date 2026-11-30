@@ -22,13 +22,8 @@ public abstract class Actor extends GameObject {
     }
 
     public boolean move(Direction d){
-        Room room= getRoom();
         setFacing(d);
         Point2D next= getPosition().plus(d.asVector());
-        if(room.hasGoalAt(next)){
-            setPosition(next);
-            return true;
-        }
         if (!canEnter(next, d)) {
             return false;
         }
@@ -39,5 +34,18 @@ public abstract class Actor extends GameObject {
     @Override
     public int getLayer(){
         return 4;
+    }
+
+    public String imageName(String object){
+        return object + "-" + letterFor(facing);
+    }
+
+    private static char letterFor(Direction d) {
+        switch (d) {
+            case UP:    return 'u';
+            case DOWN:  return 'd';
+            case LEFT:  return 'l';
+            default:    return 'r';
+        }
     }
 }
