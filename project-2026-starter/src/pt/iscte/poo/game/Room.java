@@ -21,14 +21,12 @@ public class Room {
     private int width;
     private int height;
     private Set<String> rules= new HashSet<>();
+    private boolean playerDead=false;
 
     public Room(String roomName, int width, int height) {
         this.roomName = roomName;
         this.width = width;
         this.height = height;
-    }
-    private void setName(String name) {
-        roomName = name;
     }
 
     public String getName() {
@@ -42,14 +40,6 @@ public class Room {
                 result.add(o);
         }
         return result;
-    }
-    public boolean hasSolidAt(Point2D p){
-        for(GameObject o: getObjectsAt(p)){
-            if(o.isSolid()){
-                return true;
-            }
-        }
-        return false;
     }
 
     public void addObject(GameObject obj) {
@@ -103,7 +93,7 @@ public class Room {
             for(int x=0; x<width; x++ ){
                 Point2D ponto = new Point2D(x,y);
                 addObject(new Dirt(ponto));
-                char c  = linha.charAt(x);
+                char c  = x < linha.length() ? linha.charAt(x) : ' ';
                 GameObject tile = ObjectFactory.createTile(c,ponto);
                 if(tile!=null){
                     addObject(tile);
@@ -148,6 +138,10 @@ public class Room {
         room.readMap(scanner);
         room.readObjects(scanner);
         scanner.close();
+        if(room.player==null){
+            throw new IllegalArgumentException("Nível " + f.getName() + " nao tem Baba");
+        }
+        room.updateRules();
         return room;
     }
 
@@ -194,5 +188,48 @@ public class Room {
 
     public Set<String> getRules() {
         return rules;
+    }
+
+    public void removeObject(GameObject o){
+        objects.remove(o);
+        o.setRoom(null);
+    }
+
+    public void killPlayer(){
+        playerDead = true;
+    }
+
+    public boolean isPlayerDead(){
+        return playerDead;
+    }
+
+    public void playerMoved(Direction d) {
+        for(GameObject o: new ArrayList<>(objects)){
+            if(o.getRoom()==this){
+                o.playerMoved(d);
+            }
+        }
+    }
+
+    public void resolveInteractions(){
+        for(GameObject o: new ArrayList<>(objects)){
+            if(o.getRoom()==this){
+                o.interact();
+            }
+        }
+        updateRules();
+    }
+
+    public void tick(){
+        for(GameObject o: new ArrayList<>(objects)){
+            if(o.getRoom()==this){
+                o.tick();
+            }
+        }
+        updateRules();
+    }
+
+    public boolean hasConflictingRules(){
+        return (hasRule("STOP") && hasRule("MOVE")) || (hasRule("MOVE") && hasRule("WIN"));
     }
 }

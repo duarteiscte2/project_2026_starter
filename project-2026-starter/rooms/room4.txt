@@ -1,16 +1,16 @@
-20,15
-XXXXXXXXXXXXXXXXXXXX
-X
-X
-X
-X
-X
-X
-X
-X
-X
-X
-X
-XXXX
-X
-XXXXXXXXXXXXXXXXXXXX
+12,7
+XXXXXXXXXXXX
+X    X     X
+X    X     X
+Xg         X
+X    X     X
+X    X   g X
+XXXXXXXXXXXX
+
+baba,1,1,d
+acid,5,3
+rock,2,4
+wordIs,3,2
+flag,9,2
+ghost,10,5,l
+
