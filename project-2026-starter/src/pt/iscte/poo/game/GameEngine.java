@@ -114,7 +114,7 @@ public class GameEngine implements Observer {
             name = "Anónimo";
         }
         name = name.trim().replace(";",",");
-        HighScoreTable table = new HighScore(new File(HIGHSCORES_FILE));
+        HighScoreTable table = new HighScoreTable(new File(HIGHSCORES_FILE));
         table.add(new Score(name, seconds, totalMoves));
         ImageGUI.getInstance().setStatusMessage("Fim do Jogo!   Tempo: " + seconds + " s    |   Movimentos:  " + totalMoves);
         ImageGUI.getInstance().showMessage("Melhores pontuacoes", table.toString());
