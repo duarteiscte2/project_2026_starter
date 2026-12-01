@@ -22,7 +22,7 @@ public class Box extends GameObject implements Pushable {
 
     @Override
     public boolean isPushable(){
-        return getRoom().hasRule("MOVE");
+        return !inHole && getRoom().hasRule("MOVE");
     }
 
     @Override
@@ -38,7 +38,7 @@ public class Box extends GameObject implements Pushable {
 
     @Override
     public boolean isSolid(){
-        return getRoom().hasRule("STOP");
+        return !inHole && getRoom().hasRule("STOP");
     }
     @Override
     public boolean isGoal(){

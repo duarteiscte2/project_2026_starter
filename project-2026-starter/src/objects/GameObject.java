@@ -59,6 +59,7 @@ public abstract class GameObject implements ImageTile {
         Point2D next = position.plus(d.asVector());
         for(GameObject o : room.getObjectsAt(next)){
             if(!passesThrough(o) && isPushable(o)){
+                ((Pushable) o).push(d);
                 o.pushedBy(this);
             }
         }

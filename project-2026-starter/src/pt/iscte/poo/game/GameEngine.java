@@ -46,7 +46,7 @@ public class GameEngine implements Observer {
             while (lastTickProcessed < t) {
                 processTick();
             }
-        } else if (ImageGUI.getInstance().wasKeyPressed() && !levelCompleted) {
+        } else if (ImageGUI.getInstance().wasKeyPressed() && !gameOver) {
             handleKey(ImageGUI.getInstance().keyPressed());
         }
         ImageGUI.getInstance().update();
@@ -111,7 +111,7 @@ public class GameEngine implements Observer {
         int seconds = getElapsedSeconds();
         String name = ImageGUI.getInstance().askUser("Terminaste o jogo em " + seconds + " s e " + totalMoves + " movimentos! Qual e o teu nome?");
         if(name == null || name.trim().isEmpty()){
-            name = "Anónimo";
+            name = "Anonimo";
         }
         name = name.trim().replace(";",",");
         HighScoreTable table = new HighScoreTable(new File(HIGHSCORES_FILE));

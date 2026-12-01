@@ -11,7 +11,7 @@ public class Ghost extends Actor {
 
     @Override
     public String getName() {
-        return imageName("Ghost");
+        return imageName("ghost");
     }
 
     @Override

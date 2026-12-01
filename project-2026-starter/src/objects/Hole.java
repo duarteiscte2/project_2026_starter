@@ -26,4 +26,7 @@ public class Hole extends StaticObject{
             }
         }
     }
+
+    @Override
+    public void destroy() {}
 }
