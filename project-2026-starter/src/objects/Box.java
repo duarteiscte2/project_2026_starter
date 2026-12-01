@@ -4,6 +4,8 @@ import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
 public class Box extends GameObject implements Pushable {
+    private boolean inHole = false;
+
     public Box(Point2D position){
         super(position);
     }
@@ -41,5 +43,9 @@ public class Box extends GameObject implements Pushable {
     @Override
     public boolean isGoal(){
         return getRoom().hasRule("WIN");
+    }
+
+    public void fillHole() {
+        inHole = true;
     }
 }
